@@ -1,0 +1,76 @@
+FeDence-Synth Dataset Audit
+Seed: 42
+Unique generated transactions: 300,000
+Customers: 10,000
+Transactions/customer: 30
+Intentional exact duplicates injected: 30
+Raw rows: 300,030
+Exact duplicates detected: 30
+Clean rows: 300,000
+Duplicates after cleaning: 0
+Columns: 47
+Missing cells: 0
+Fraud/EWS rows: 106,050 (35.35%)
+Constant columns: ['synthetic', 'source_type']
+Model-excluded metadata: customer_id, transaction_id, bank_id, risk_score, scenario, synthetic, source_type
+
+PROVENANCE:
+Entirely SYNTHETIC. Designed from documented Indian fraud/EWS pattern concepts
+and heterogeneous-population assumptions. Not real customer/bank/I4C records.
+
+SCENARIOS:
+scenario
+normal                                 193950
+money_mule                              14340
+large_deposit_rapid_transfer            11190
+sudden_large_deposit                    11040
+dormant_to_active                        9090
+high_transaction_velocity                8340
+new_beneficiary_large_transfer           8280
+many_in_many_out                         7830
+account_takeover                         6750
+abnormal_cash_withdrawal                 6420
+new_device_unusual_location              5640
+phone_change_suspicious_transaction      5130
+coordinated_multi_account                4500
+phishing_vishing                         4380
+remote_access_activity                   3120
+
+BANKS:
+bank_id
+Bank_A    106260
+Bank_B     90030
+Bank_C     65700
+Bank_D     38010
+
+REGIONS:
+region_type
+urban         102720
+metro          74970
+semi_urban     67590
+rural          54720
+
+STATES:
+state
+Assam               14340
+Uttarakhand         14280
+Odisha              14280
+Gujarat             14220
+Punjab              14190
+Tamil Nadu          14160
+Andhra Pradesh      14160
+Bihar               14100
+Madhya Pradesh      14040
+Himachal Pradesh    14040
+Karnataka           13860
+Haryana             13740
+Goa                 13560
+Uttar Pradesh       13440
+West Bengal         13440
+Chhattisgarh        13410
+Jharkhand           13080
+Rajasthan           12960
+Telangana           12840
+Maharashtra         12750
+Delhi               12600
+Kerala              12510

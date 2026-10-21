@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+
+# Large datasets and generated data
+data/raw/
+data/processed/
+data/synthetic/*.csv
+data/experiments/
+
+# Keep small experiment results and audit reports
+!data/experiments/*.csv
+!data/synthetic/*audit*.txt
+
+# Keep project code and documentation
+!data/scripts/
