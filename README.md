@@ -1,7 +1,7 @@
 # FeDence
 ### Federated Defense for Collaborative Financial Fraud Intelligence
 
-FeDence is an in-development research prototype exploring whether multiple banks can collaboratively train fraud-detection models without pooling their raw transaction records. The current implementation is a **four-bank simulation**, not a live banking integration or production fraud platform.
+FeDence is an in-development research prototype exploring federated fraud-model training across bank-specific transaction partitions. The current implementation is a **four-bank simulation built from one combined synthetic dataset**, not a live banking integration or production fraud platform.
 
 ## Why explore this?
 
@@ -9,18 +9,18 @@ Fraud can span multiple accounts, payment channels and financial institutions. A
 
 India already has operational coordination mechanisms. The Ministry of Home Affairs describes the Citizen Financial Cyber Frauds Reporting and Management System (CFCFRMS) as an integrated platform connecting law-enforcement agencies, banks and financial intermediaries to help prevent the movement of fraud proceeds. RBI Innovation Hub's MuleHunter.ai work focuses on identifying likely mule accounts from behavioural and transactional patterns within participating banks. These are important existing initiatives; FeDence is **not a replacement for either**.
 
-The research question behind FeDence is narrower: can a federated-learning workflow let separately simulated banks contribute to a shared fraud model while keeping each bank's training partition local to its client process?
+The research question behind FeDence is narrower: can simulated bank clients contribute to a shared fraud model through a federated-learning workflow instead of training only isolated bank-specific models? The current code tests the client-training workflow using partitions created from one combined synthetic CSV; it does not demonstrate separate real-world bank data custody.
 
 ## Intended workflow
 
-1. **Bank-local data:** represent four participating institutions as separate clients (Bank_A to Bank_D), each with its own transaction/customer partition.
+1. **Create client partitions:** load the combined synthetic transaction CSV and split it into four named clients (Bank_A to Bank_D), each with its own transaction/customer partition. These clients are simulated, not independent banks.
 2. **Prepare features:** remove identifiers and synthetic scenario metadata from model inputs; encode transaction features into a consistent feature schema.
 3. **Split by customer:** create train/test partitions at customer level so a customer's transactions do not appear in both partitions for a bank.
 4. **Train collaboratively:** configure NVIDIA FLARE's horizontal XGBoost recipe with four clients and 30 communication rounds in its simulation environment.
 5. **Establish baselines:** train local XGBoost models for individual banks and keep held-out customer sets for evaluation.
 6. **Evaluate:** compare predictions using PR-AUC, ROC-AUC, precision, recall and F1. The comparison is still experimental and must not be treated as a validated result until the feature-schema issue below is resolved.
 
-This is a research workflow, not a deployed service. The current simulation runs on a development environment; it does not establish that real banks have connected or that raw data is protected by production-grade privacy controls.
+This is a research workflow, not a deployed service. The current script reads the combined synthetic dataset in one process before preparing client-specific files for NVIDIA FLARE's simulation environment. It does not establish a real-world decentralized data boundary, live bank participation, or production-grade privacy controls.
 
 ## What is present in the repository
 
